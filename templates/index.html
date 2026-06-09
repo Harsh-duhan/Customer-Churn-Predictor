@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro">
+        <div>
+          <h1>Customer Churn Predictor</h1>
+          <p>Enter customer profile details and estimate whether the customer is likely to churn.</p>
+        </div>
+        {% if result %}
+          <aside class="result-card {{ result.risk_class }}">
+            <span class="result-label">Prediction</span>
+            <strong>{{ result.label }}</strong>
+            <span>{{ result.probability }}% churn probability</span>
+          </aside>
+        {% elif error %}
+          <aside class="result-card error-card">
+            <span class="result-label">Prediction Error</span>
+            <strong>Check input</strong>
+            <span>{{ error }}</span>
+          </aside>
+        {% endif %}
+      </section>
+
+      <form method="post" class="prediction-form">
+        <section class="form-section">
+          <h2>Customer Profile</h2>
+          <div class="grid">
+            <label>
+              Gender
+              <select name="gender">
+                {% for option in ["Female", "Male"] %}
+                  <option value="{{ option }}" {% if form_data.gender == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </label>
+
+            <label>
+              Senior Citizen
+              <select name="SeniorCitizen">
+                <option value="0" {% if form_data.SeniorCitizen == 0 %}selected{% endif %}>No</option>
+                <option value="1" {% if form_data.SeniorCitizen == 1 %}selected{% endif %}>Yes</option>
+              </select>
+            </label>
+
+            {% for field in ["Partner", "Dependents", "PhoneService", "PaperlessBilling"] %}
+              <label>
+                {{ field }}
+                <select name="{{ field }}">
+                  {% for option in ["Yes", "No"] %}
+                    <option value="{{ option }}" {% if form_data[field] == option %}selected{% endif %}>{{ option }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>Account & Billing</h2>
+          <div class="grid">
+            <label>
+              Tenure
+              <input type="number" name="tenure" min="0" max="100" value="{{ form_data.tenure }}" required>
+            </label>
+
+            <label>
+              Monthly Charges
+              <input type="number" name="MonthlyCharges" min="0" step="0.01" value="{{ form_data.MonthlyCharges }}" required>
+            </label>
+
+            <label>
+              Total Charges
+              <input type="number" name="TotalCharges" min="0" step="0.01" value="{{ form_data.TotalCharges }}" required>
+            </label>
+
+            <label>
+              Contract
+              <select name="Contract">
+                {% for option in ["Month-to-month", "One year", "Two year"] %}
+                  <option value="{{ option }}" {% if form_data.Contract == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </label>
+
+            <label>
+              Payment Method
+              <select name="PaymentMethod">
+                {% for option in ["Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"] %}
+                  <option value="{{ option }}" {% if form_data.PaymentMethod == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>Services</h2>
+          <div class="grid">
+            <label>
+              Multiple Lines
+              <select name="MultipleLines">
+                {% for option in ["No", "Yes", "No phone service"] %}
+                  <option value="{{ option }}" {% if form_data.MultipleLines == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </label>
+
+            <label>
+              Internet Service
+              <select name="InternetService">
+                {% for option in ["DSL", "Fiber optic", "No"] %}
+                  <option value="{{ option }}" {% if form_data.InternetService == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </label>
+
+            {% for field in ["OnlineSecurity", "OnlineBackup", "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies"] %}
+              <label>
+                {{ field }}
+                <select name="{{ field }}">
+                  {% for option in ["Yes", "No", "No internet service"] %}
+                    <option value="{{ option }}" {% if form_data[field] == option %}selected{% endif %}>{{ option }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+            {% endfor %}
+          </div>
+        </section>
+
+        <button type="submit">Predict Churn</button>
+      </form>
+    </main>
+  </body>
+</html>

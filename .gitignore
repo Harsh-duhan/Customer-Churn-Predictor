@@ -1,0 +1,41 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local env files
+.env/
+.venv/
+venv/
+env/
+ENV/
+*.env
+.env.*
+
+# Local secrets and runtime config
+instance/
+*.secret
+*.key
+
+# Logs and runtime output
+*.log
+logs/
+*.pid
+
+# Notebook and data-science scratch output
+.ipynb_checkpoints/
+
+# Editor, IDE, and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tool metadata and temporary runner files
+.antigravitycli/
+tempCodeRunnerFile.py
